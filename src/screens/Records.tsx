@@ -4,6 +4,7 @@ import { supabase } from '../lib/supabase';
 import { useNavigate } from 'react-router-dom';
 import AppShell from '../components/AppShell';
 import { Spinner, ErrorBanner } from '../components/ui';
+import { Shield, Pill, FileText, Heart } from 'lucide-react';
 
 interface ToothRecord {
   id: string;
@@ -70,6 +71,38 @@ export default function Records() {
 
   return (
     <AppShell title="Dental Records" subtitle="View all your dental health records" active="records">
+      {/* Quick Links to Health Records */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+        <button
+          onClick={() => navigate('/records/allergies')}
+          className="surface-card p-4 flex flex-col items-center gap-2 text-center hover:bg-surface-container-low transition-colors"
+        >
+          <Shield className="h-6 w-6 text-allergy" />
+          <span className="text-sm font-medium text-ink">Allergies</span>
+        </button>
+        <button
+          onClick={() => navigate('/records/medications')}
+          className="surface-card p-4 flex flex-col items-center gap-2 text-center hover:bg-surface-container-low transition-colors"
+        >
+          <Pill className="h-6 w-6 text-medication" />
+          <span className="text-sm font-medium text-ink">Medications</span>
+        </button>
+        <button
+          onClick={() => navigate('/records/documents')}
+          className="surface-card p-4 flex flex-col items-center gap-2 text-center hover:bg-surface-container-low transition-colors"
+        >
+          <FileText className="h-6 w-6 text-document" />
+          <span className="text-sm font-medium text-ink">Documents</span>
+        </button>
+        <button
+          onClick={() => navigate('/records/medical-history')}
+          className="surface-card p-4 flex flex-col items-center gap-2 text-center hover:bg-surface-container-low transition-colors"
+        >
+          <Heart className="h-6 w-6 text-warning" />
+          <span className="text-sm font-medium text-ink">History</span>
+        </button>
+      </div>
+
       {records.length === 0 ? (
         <div className="space-y-6">
           <p className="text-center text-sm text-slate">

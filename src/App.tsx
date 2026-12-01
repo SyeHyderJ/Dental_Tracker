@@ -15,6 +15,10 @@ import ShareAccess from './screens/ShareAccess';
 import ProviderDashboard from './screens/provider/ProviderDashboard';
 import PatientDetail from './screens/provider/PatientDetail';
 import Settings from './screens/Settings';
+import Allergies from './screens/Allergies';
+import Medications from './screens/Medications';
+import Documents from './screens/Documents';
+import MedicalHistory from './screens/MedicalHistory';
 import WellnessQuizPreview from './screens/preview/WellnessQuizPreview';
 import UnderConstruction from './components/UnderConstruction';
 
@@ -134,12 +138,12 @@ function App() {
             </ProtectedRoute>
           }
         />
-        {/* Under-construction placeholders — Records sub-sections */}
+        {/* Records sub-sections */}
         <Route
           path="/records/allergies"
           element={
             <ProtectedRoute>
-              <UnderConstruction feature="Allergies" active="records" />
+              <Allergies />
             </ProtectedRoute>
           }
         />
@@ -147,7 +151,7 @@ function App() {
           path="/records/medications"
           element={
             <ProtectedRoute>
-              <UnderConstruction feature="Medications" active="records" />
+              <Medications />
             </ProtectedRoute>
           }
         />
@@ -155,7 +159,15 @@ function App() {
           path="/records/documents"
           element={
             <ProtectedRoute>
-              <UnderConstruction feature="Documents" active="records" />
+              <Documents />
+            </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/records/medical-history"
+          element={
+            <ProtectedRoute>
+              <MedicalHistory />
             </ProtectedRoute>
           }
         />
